@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>NEET PG 2026 — Background Poster</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden}
+
+body{
+  background:#050a0e;
+  font-family:'DM Sans',sans-serif;
+  color:#e8f4f0;
+}
+
+/* ── animated star field ── */
+.stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+.star{position:absolute;border-radius:50%;background:#fff;animation:twinkle var(--d,3s) ease-in-out infinite;opacity:0}
+@keyframes twinkle{0%,100%{opacity:0}50%{opacity:var(--op,0.6)}}
+
+/* ── deep gradient bg ── */
+.bg{
+  position:fixed;inset:0;z-index:1;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 80%, #0d2b1e 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 80% 20%, #0b1f2e 0%, transparent 55%),
+    radial-gradient(ellipse 100% 80% at 50% 50%, #030d08 0%, #050a0e 100%);
+}
+
+/* ── grid overlay ── */
+.grid-overlay{
+  position:fixed;inset:0;z-index:2;
+  background-image:
+    linear-gradient(rgba(29,158,117,.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(29,158,117,.06) 1px, transparent 1px);
+  background-size:60px 60px;
+}
+
+/* ── main layout ── */
+.frame{
+  position:fixed;inset:0;z-index:10;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  /* corners are 60px tall/wide at 24px from edge = 84px clearance needed */
+  padding:90px 90px 130px;
+  gap:0;
+}
+
+/* ── top tag ── */
+.top-tag{
+  font-family:'DM Mono',monospace;
+  font-size:11px;
+  letter-spacing:.25em;
+  text-transform:uppercase;
+  color:#1D9E75;
+  border:1px solid rgba(29,158,117,.35);
+  padding:5px 18px;
+  border-radius:99px;
+  margin-bottom:1.2rem;
+  animation:fadeUp .8s ease both;
+}
+
+/* ── stethoscope icon ── */
+.icon-wrap{
+  margin-bottom:.6rem;
+  animation:fadeUp .8s .1s ease both;
+}
+.icon-wrap svg{
+  width:48px;height:48px;
+  opacity:.85;
+}
+
+/* ── main headline ── */
+.headline{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(3rem,8vw,7rem);
+  font-weight:900;
+  line-height:.95;
+  text-align:center;
+  letter-spacing:-.02em;
+  color:#e8f4f0;
+  margin-bottom:.6rem;
+  animation:fadeUp .8s .2s ease both;
+}
+.headline em{
+  font-style:normal;
+  color:#1D9E75;
+  position:relative;
+}
+.headline em::after{
+  content:'';
+  position:absolute;
+  left:0;bottom:-4px;
+  width:100%;height:3px;
+  background:linear-gradient(90deg,#1D9E75,transparent);
+  border-radius:2px;
+}
+
+/* ── sub headline ── */
+.sub{
+  font-size:clamp(.85rem,1.8vw,1.1rem);
+  font-weight:300;
+  color:rgba(232,244,240,.55);
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  text-align:center;
+  margin-bottom:1.4rem;
+  animation:fadeUp .8s .3s ease both;
+}
+
+/* ── divider ── */
+.divider{
+  width:220px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(29,158,117,.6),transparent);
+  margin-bottom:1.4rem;
+  animation:scaleIn .8s .35s ease both;
+}
+@keyframes scaleIn{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* ── stats row ── */
+.stats{
+  display:flex;gap:3rem;
+  margin-bottom:1.4rem;
+  animation:fadeUp .8s .4s ease both;
+}
+.stat{text-align:center}
+.stat-num{
+  font-family:'Playfair Display',serif;
+  font-size:2.2rem;font-weight:700;
+  color:#1D9E75;line-height:1;
+  margin-bottom:4px;
+}
+.stat-lbl{
+  font-family:'DM Mono',monospace;
+  font-size:10px;letter-spacing:.15em;
+  text-transform:uppercase;
+  color:rgba(232,244,240,.4);
+}
+
+/* ── target banner ── */
+.target{
+  background:rgba(29,158,117,.08);
+  border:1px solid rgba(29,158,117,.25);
+  border-radius:12px;
+  padding:14px 32px;
+  font-family:'DM Mono',monospace;
+  font-size:13px;
+  letter-spacing:.08em;
+  color:rgba(232,244,240,.65);
+  text-align:center;
+  animation:fadeUp .8s .5s ease both;
+}
+.target strong{color:#1D9E75;font-size:15px}
+
+/* ── corner decorations ── */
+.corner{position:fixed;z-index:11;width:60px;height:60px;}
+.corner svg{width:100%;height:100%}
+.tl{top:24px;left:24px}
+.tr{top:24px;right:24px;transform:scaleX(-1)}
+.bl{bottom:24px;left:24px;transform:scaleY(-1)}
+.br{bottom:24px;right:24px;transform:scale(-1)}
+
+/* ── pulse ring ── */
+.pulse-ring{
+  position:fixed;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  z-index:3;
+  width:min(70vw,70vh);height:min(70vw,70vh);
+  border-radius:50%;
+  border:1px solid rgba(29,158,117,.07);
+  animation:pulse 4s ease-in-out infinite;
+}
+.pulse-ring:nth-child(2){
+  width:min(88vw,88vh);height:min(88vw,88vh);
+  animation-delay:-2s;
+}
+@keyframes pulse{
+  0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.5}
+  50%{transform:translate(-50%,-50%) scale(1.04);opacity:1}
+}
+
+/* ── fade up ── */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ── ECG line ── */
+.ecg-wrap{
+  position:fixed;bottom:90px;left:90px;right:90px;
+  height:56px;z-index:5;
+  overflow:hidden;
+  opacity:.22;
+}
+#ecg-canvas{position:absolute;inset:0;width:100%;height:100%}
+
+/* ── countdown row ── */
+.countdown-row{
+  display:flex;gap:2.2rem;
+  margin-bottom:1.4rem;
+  animation:fadeUp .8s .45s ease both;
+}
+.cd-unit{text-align:center}
+.cd-num{
+  font-family:'Playfair Display',serif;
+  font-size:2.2rem;font-weight:700;
+  color:#1D9E75;line-height:1;
+  margin-bottom:4px;
+}
+.cd-lbl{
+  font-family:'DM Mono',monospace;
+  font-size:10px;letter-spacing:.15em;
+  text-transform:uppercase;
+  color:rgba(232,244,240,.4);
+}
+</style>
+</head>
+<body>
+
+<!-- stars -->
+<div class="stars" id="stars"></div>
+
+<!-- bg layers -->
+<div class="bg"></div>
+<div class="grid-overlay"></div>
+
+<!-- pulse rings -->
+<div class="pulse-ring"></div>
+<div class="pulse-ring"></div>
+
+<!-- corners -->
+<div class="corner tl">
+  <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M2 58 L2 2 L58 2" stroke="rgba(29,158,117,0.45)" stroke-width="1.5" fill="none"/>
+    <circle cx="2" cy="2" r="3" fill="#1D9E75" opacity=".7"/>
+  </svg>
+</div>
+<div class="corner tr">
+  <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M2 58 L2 2 L58 2" stroke="rgba(29,158,117,0.45)" stroke-width="1.5" fill="none"/>
+    <circle cx="2" cy="2" r="3" fill="#1D9E75" opacity=".7"/>
+  </svg>
+</div>
+<div class="corner bl">
+  <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M2 58 L2 2 L58 2" stroke="rgba(29,158,117,0.45)" stroke-width="1.5" fill="none"/>
+    <circle cx="2" cy="2" r="3" fill="#1D9E75" opacity=".7"/>
+  </svg>
+</div>
+<div class="corner br">
+  <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M2 58 L2 2 L58 2" stroke="rgba(29,158,117,0.45)" stroke-width="1.5" fill="none"/>
+    <circle cx="2" cy="2" r="3" fill="#1D9E75" opacity=".7"/>
+  </svg>
+</div>
+
+<!-- main content -->
+<div class="frame">
+
+  <div class="top-tag">TN Government Medical Service · NEET PG 2026</div>
+
+  <div class="icon-wrap">
+    <!-- stethoscope SVG -->
+    <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="36" cy="32" r="6" stroke="#1D9E75" stroke-width="2"/>
+      <circle cx="36" cy="32" r="2.5" fill="#1D9E75"/>
+      <path d="M10 8 C10 8 8 8 8 12 L8 20 C8 27 14 32 22 32 L30 32" stroke="#1D9E75" stroke-width="2" stroke-linecap="round"/>
+      <path d="M18 8 C18 8 20 8 20 12 L20 20" stroke="#1D9E75" stroke-width="2" stroke-linecap="round"/>
+      <line x1="8" y1="8" x2="8" y2="14" stroke="#1D9E75" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="20" y1="8" x2="20" y2="14" stroke="#1D9E75" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <h1 class="headline">MD<br/><em>General</em><br/>Medicine</h1>
+
+  <p class="sub">Theni Government Medical College &nbsp;·&nbsp; Tamil Nadu</p>
+
+  <div class="divider"></div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-num">500<span style="font-size:1.2rem;color:rgba(29,158,117,.6)">+</span></div>
+      <div class="stat-lbl">Target Score</div>
+    </div>
+    <div class="stat" style="border-left:1px solid rgba(29,158,117,.2);border-right:1px solid rgba(29,158,117,.2);padding:0 3rem">
+      <div class="stat-num">14<span style="font-size:1.2rem;color:rgba(29,158,117,.6)">%</span></div>
+      <div class="stat-lbl">Service Incentive</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">OC</div>
+      <div class="stat-lbl">In-service Quota</div>
+    </div>
+  </div>
+
+  <div class="countdown-row">
+    <div class="cd-unit"><div class="cd-num" id="cd-days">—</div><div class="cd-lbl">Days</div></div>
+    <div class="cd-unit"><div class="cd-num" id="cd-hours">—</div><div class="cd-lbl">Hours</div></div>
+    <div class="cd-unit"><div class="cd-num" id="cd-minutes">—</div><div class="cd-lbl">Minutes</div></div>
+    <div class="cd-unit"><div class="cd-num" id="cd-seconds">—</div><div class="cd-lbl">Seconds</div></div>
+  </div>
+
+  <div class="target">
+    August 30, 2026 &nbsp;·&nbsp; <strong>The day everything changes.</strong>
+    &nbsp;·&nbsp; In-service quota · OC category
+  </div>
+
+</div>
+
+<!-- ECG – Normal Sinus Rhythm canvas -->
+<div class="ecg-wrap">
+  <canvas id="ecg-canvas"></canvas>
+</div>
+
+<script>
+// stars
+const starsEl = document.getElementById('stars');
+for (let i = 0; i < 120; i++) {
+  const s = document.createElement('div');
+  s.className = 'star';
+  const size = Math.random() * 2 + 1;
+  s.style.cssText = `
+    left:${Math.random()*100}%;
+    top:${Math.random()*100}%;
+    width:${size}px;height:${size}px;
+    --d:${2+Math.random()*4}s;
+    --op:${0.3+Math.random()*0.6};
+    animation-delay:${Math.random()*5}s
+  `;
+  starsEl.appendChild(s);
+}
+
+// DHMS countdown
+function pad(n){return String(n).padStart(2,'0')}
+function tick(){
+  const exam = new Date('2026-08-30T09:00:00');
+  const diff = exam - new Date();
+  if(diff <= 0){
+    ['cd-days','cd-hours','cd-minutes','cd-seconds'].forEach(id=>document.getElementById(id).textContent='00');
+    return;
+  }
+  const total = Math.floor(diff/1000);
+  document.getElementById('cd-days').textContent    = Math.floor(total/86400);
+  document.getElementById('cd-hours').textContent   = pad(Math.floor((total%86400)/3600));
+  document.getElementById('cd-minutes').textContent = pad(Math.floor((total%3600)/60));
+  document.getElementById('cd-seconds').textContent = pad(total%60);
+}
+tick();
+setInterval(tick,1000);
+
+// Normal Sinus Rhythm ECG canvas
+(function(){
+  const canvas = document.getElementById('ecg-canvas');
+  const ctx    = canvas.getContext('2d');
+  let W, H, offset = 0;
+
+  // Clinically accurate NSR beat — normalised [t 0→1, v -1→+1]
+  // P wave · PR segment · Q dip · R spike · S dip · ST flat · T dome · TP baseline
+  function beatPoints(){
+    return [
+      [0.000,  0.000],
+      [0.060,  0.000],
+      // P wave — small smooth positive hump
+      [0.085,  0.000],
+      [0.100,  0.055],
+      [0.120,  0.135],
+      [0.140,  0.175],
+      [0.160,  0.135],
+      [0.180,  0.055],
+      [0.200,  0.000],
+      // PR segment flat
+      [0.250,  0.000],
+      // Q — small negative dip
+      [0.275, -0.065],
+      // R — tall dominant spike
+      [0.305,  1.000],
+      // S — dip below baseline
+      [0.330, -0.200],
+      // J point back to baseline
+      [0.355,  0.000],
+      // ST segment flat
+      [0.400,  0.000],
+      // T wave — slow rise, gentle asymmetric dome
+      [0.430,  0.000],
+      [0.460,  0.060],
+      [0.490,  0.135],
+      [0.520,  0.215],
+      [0.550,  0.270],
+      [0.575,  0.285],
+      [0.600,  0.265],
+      [0.625,  0.220],
+      [0.655,  0.155],
+      [0.685,  0.085],
+      [0.715,  0.025],
+      [0.740,  0.000],
+      // TP baseline
+      [0.850,  0.000],
+      [1.000,  0.000],
+    ];
+  }
+
+  const BEAT_W = 300, AMP = 20, SPEED = 1.4;
+  const GREEN  = '#1D9E75', GLOW = 'rgba(29,158,117,0.22)';
+
+  function resize(){
+    W = canvas.offsetWidth  || window.innerWidth;
+    H = canvas.offsetHeight || 56;
+    canvas.width  = Math.round(W * devicePixelRatio);
+    canvas.height = Math.round(H * devicePixelRatio);
+    ctx.setTransform(1,0,0,1,0,0);
+    ctx.scale(devicePixelRatio, devicePixelRatio);
+  }
+
+  function buildBeat(){
+    const base = H * 0.55;
+    return beatPoints().map(([t,v])=>({x:t*BEAT_W, y:base - v*AMP}));
+  }
+
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    const beat  = buildBeat();
+    const count = Math.ceil(W/BEAT_W) + 3;
+    const scroll = offset % BEAT_W;
+
+    for(let b=-1; b<count; b++){
+      const sx = b*BEAT_W - scroll;
+      // glow
+      ctx.beginPath(); ctx.lineWidth=7; ctx.strokeStyle=GLOW;
+      ctx.lineJoin='round'; ctx.lineCap='round';
+      beat.forEach((p,i)=>i===0?ctx.moveTo(sx+p.x,p.y):ctx.lineTo(sx+p.x,p.y));
+      ctx.stroke();
+      // line
+      ctx.beginPath(); ctx.lineWidth=1.6; ctx.strokeStyle=GREEN;
+      ctx.lineJoin='round'; ctx.lineCap='round';
+      beat.forEach((p,i)=>i===0?ctx.moveTo(sx+p.x,p.y):ctx.lineTo(sx+p.x,p.y));
+      ctx.stroke();
+    }
+
+    // fade edges
+    const fw=80;
+    const gL=ctx.createLinearGradient(0,0,fw,0);
+    gL.addColorStop(0,'rgba(5,10,14,1)'); gL.addColorStop(1,'rgba(5,10,14,0)');
+    ctx.fillStyle=gL; ctx.fillRect(0,0,fw,H);
+    const gR=ctx.createLinearGradient(W-fw,0,W,0);
+    gR.addColorStop(0,'rgba(5,10,14,0)'); gR.addColorStop(1,'rgba(5,10,14,1)');
+    ctx.fillStyle=gR; ctx.fillRect(W-fw,0,fw,H);
+  }
+
+  function loop(){ offset+=SPEED; if(offset>BEAT_W*1000)offset=0; draw(); requestAnimationFrame(loop); }
+  window.addEventListener('resize',()=>resize());
+  resize(); loop();
+})();
+</script>
+</body>
+</html>
